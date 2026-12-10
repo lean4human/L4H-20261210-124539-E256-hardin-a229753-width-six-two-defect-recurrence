@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $n\\times6$ arrays with entries in $\\{0,1,2,3\\}$ that have exactly two defects.",
+      "id": "counting-domain",
+      "lean_fragment": "noncomputable def hardin229753Count (n k : ℕ) : ℕ :=\n  Nat.card {f : Fin n × Fin k → Fin 4 // hardin229753Defects f = 2 ∧ hardin229753Canonical f}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A defect is a pair of equal entries in horizontally, vertically, diagonally or antidiagonally adjacent cells. Each such pair is counted once.",
+      "id": "four-adjacencies",
+      "lean_fragment": "def hardin229753Low {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val, by omega⟩\n\ndef hardin229753High {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val + 1, by omega⟩\n\n/-- Horizontal, vertical and both diagonal bond counts, each with free boundaries. -/\ndef hardin229753Defects {n k : ℕ} (f : Fin n × Fin k → Fin 4) : ℕ :=\n  (∑ i : Fin n, ∑ j : Fin (k - 1),\n    if f (i, hardin229753Low j) = f (i, hardin229753High j) then 1 else 0) +\n  (∑ i : Fin (n - 1), ∑ j : Fin k,\n    if f (hardin229753Low i, j) = f (hardin229753High i, j) then 1 else 0) +\n  (∑ i : Fin (n - 1), ∑ j : Fin (k - 1),\n    if f (hardin229753Low i, hardin229753Low j) =\n      f (hardin229753High i, hardin229753High j) then 1 else 0) +\n  (∑ i : Fin (n - 1), ∑ j : Fin (k - 1),\n    if f (hardin229753Low i, hardin229753High j) =\n      f (hardin229753High i, hardin229753Low j) then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Reading the array from left to right within each row and from top to bottom, the distinct colours must first appear in the order $0,1,2,3$, up to the last colour used.",
+      "id": "first-appearance",
+      "lean_fragment": "def hardin229753Canonical {n k : ℕ} (f : Fin n × Fin k → Fin 4) : Prop :=\n  let word : Fin (n * k) → Fin 4 := fun i => f (finProdFinEquiv.symm i)\n  ∀ i b, b < word i → ∃ j, j < i ∧ word j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The array has free boundaries. Cell positions are kept fixed, and fewer than four colours are allowed.",
+      "id": "free-boundaries-and-labels",
+      "lean_fragment": "noncomputable def hardin229753Count (n k : ℕ) : ℕ :=\n  Nat.card {f : Fin n × Fin k → Fin 4 // hardin229753Defects f = 2 ∧ hardin229753Canonical f}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 12$,\n$$\n\\begin{aligned}\na(n)={}&9a(n-1)-33a(n-2)+63a(n-3) \\\\\n     &{}-66a(n-4)+36a(n-5)-8a(n-6).\n\\end{aligned}\n$$",
+      "id": "height-and-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 12 ≤ n →\n    (hardin229753Count n 6 : ℤ) =\n      9 * (hardin229753Count (n - 1) 6 : ℤ) -\n      33 * (hardin229753Count (n - 2) 6 : ℤ) +\n      63 * (hardin229753Count (n - 3) 6 : ℤ) -\n      66 * (hardin229753Count (n - 4) 6 : ℤ) +\n      36 * (hardin229753Count (n - 5) 6 : ℤ) -\n      8 * (hardin229753Count (n - 6) 6 : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The recurrence is an identity in $\\mathbb{Z}$.",
+      "id": "signed-arithmetic",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 12 ≤ n →\n    (hardin229753Count n 6 : ℤ) =\n      9 * (hardin229753Count (n - 1) 6 : ℤ) -\n      33 * (hardin229753Count (n - 2) 6 : ℤ) +\n      63 * (hardin229753Count (n - 3) 6 : ℤ) -\n      66 * (hardin229753Count (n - 4) 6 : ℤ) +\n      36 * (hardin229753Count (n - 5) 6 : ℤ) -\n      8 * (hardin229753Count (n - 6) 6 : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9ba9f857fab32c98d1bf316808370c89b3a904cc",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the full width-six recurrence over integer cardinalities of canonical arrays with exactly two equal-colour bonds.",
+      "credit": "OEIS credits the sequence entry to R. H. Hardin on 28 September 2013. The first FORMULA line is unsigned. The later formal proof is the cited TrureTuring declaration HardinA229753.result.",
+      "motivation": "A fixed number of equal-colour king bonds gives a finite exact-defect counting problem. This recurrence determines each count from height twelve onward once the first eleven values are fixed.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times6$ arrays with entries in $\\{0,1,2,3\\}$ that have exactly two defects. A defect is a pair of equal entries in horizontally, vertically, diagonally or antidiagonally adjacent cells. Each such pair is counted once. Reading the array from left to right within each row and from top to bottom, the distinct colours must first appear in the order $0,1,2,3$, up to the last colour used.\n\nProve that for every integer $n\\ge 12$,\n$$\n\\begin{aligned}\na(n)={}&9a(n-1)-33a(n-2)+63a(n-3) \\\\\n     &{}-66a(n-4)+36a(n-5)-8a(n-6).\n\\end{aligned}\n$$",
+      "title": "The width-six recurrence for Hardin’s two-defect king arrays (OEIS A229753)"
+    },
+    "zh": {
+      "contribution": "冻结命题将宽六、自由边界、恰有两条同色键的规范数组计数写成整数上的完整递推式。",
+      "credit": "OEIS 将该数列条目归于 R. H. Hardin，作者栏日期为 2013 年 9 月 28 日。FORMULA 第一条未署名。后续形式化证明见 TrureTuring 的 HardinA229753.result。",
+      "motivation": "固定同色王步键的数量可得到一个有限计数问题。给定前十一项后，这条递推确定从高度十二开始的每一项。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为元素取自 $\\{0,1,2,3\\}$ 且恰有两处缺陷的 $n\\times6$ 数组的个数。若水平方向、竖直方向、主对角线方向或副对角线方向上相邻的两个格子颜色相同，就计为一处缺陷。每对格子只计一次。从上到下逐行、每行从左到右读取数组时，不同颜色必须按 $0,1,2,3$ 的顺序首次出现，可以在用过的最后一种颜色处停止。\n\n证明对每个整数 $n\\ge 12$ 都有\n$$\n\\begin{aligned}\na(n)={}&9a(n-1)-33a(n-2)+63a(n-3) \\\\\n     &{}-66a(n-4)+36a(n-5)-8a(n-6).\n\\end{aligned}\n$$",
+      "title": "Hardin 的 OEIS A229753 数列：宽六王步网格恰有两处缺陷时的计数递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-124539-E256-hardin-a229753-width-six-two-defect-recurrence",
+  "review_scope": {
+    "boundary_cases": "At the first asserted height twelve, the earliest lag is height six. The finite endpoints exclude wraparound, count every eligible pair once and allow the number of used labels to be smaller than four.",
+    "correspondence": {
+      "conclusion": "The current count equals the signed integer linear combination with coefficients +9, −33, +63, −66, +36 and −8 on the immediately preceding six counts.",
+      "correspondence": "The four endpoint-bounded sums and earlier-label predicate implement the stated combinatorial count. The exact same height bound and all signed coefficients occur in wishpool_target_prop.",
+      "definitions": "Each configuration is a Fin n by Fin 6 array of Fin 4 labels, counted once when it has two equal-colour king bonds and its labels are introduced in row-major order.",
+      "hypotheses": "The height is at least twelve. The count uses six columns, free boundaries, fixed positions, at most four colours and exactly two counted unordered equal-colour bonds.",
+      "reviewer": "site-review-Pard6tgjFMmPJF_feQ-CgaLFB1vg3BlZQpWzjyNU7Vc",
+      "scope": "This is C6 only. The ordinary generating function and A229755 recurrences for other columns have independent statements. The formal proof citation refers to the complete C6 recurrence.",
+      "source_statement": "OEIS A229753 FORMULA line one gives the empirical equality at every integer n greater than 11. NAME and OFFSET specify the count and the starting index, and A229755 column six repeats the recurrence."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines the edges, canonical labels and count locally. The proof adapter separately cites the TrureTuring result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "domains": "The sequence is indexed by positive integer heights, and all recurrence indices lie in that domain. Lean uses finite natural coordinates and casts the cardinalities to the integers.",
+    "nonvacuity": "Every integer height at least twelve meets the premise. The cardinality is defined even for an empty subtype, and the height-one row 0,0,0,1,2,1 illustrates that the canonical exact-defect conditions can be met.",
+    "preparer": "site-publication-9ba9f857fab32c98d1bf316808370c89b3a904cc",
+    "reviewer": "site-review-Pard6tgjFMmPJF_feQ-CgaLFB1vg3BlZQpWzjyNU7Vc",
+    "source_sha256": "86604e3c0e571987295dcb1464c4ac2ff61caa457c502f85c60dff9eab95df9d",
+    "target_digest": "ac001db40330c821a03d7ea295e678ea9b2dca770ee8543554b7e14e2d9af99c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A229753, FORMULA, first line. “Empirical: a(n) = 9*a(n-1) - 33*a(n-2) + 63*a(n-3) - 66*a(n-4) + 36*a(n-5) - 8*a(n-6) for n>11.” The NAME and OFFSET specify the count and index origin.",
+    "path": "README.md",
+    "prior_credit": "The OEIS AUTHOR line credits R. H. Hardin for the sequence entry. The first FORMULA line is unsigned and marked empirical. TrureTuring contributors proved this recurrence at the fixed revision cited below, including the first asserted height n = 12.",
+    "revision": "9ba9f857fab32c98d1bf316808370c89b3a904cc",
+    "sha256": "86604e3c0e571987295dcb1464c4ac2ff61caa457c502f85c60dff9eab95df9d"
+  },
+  "source_digest": "86604e3c0e571987295dcb1464c4ac2ff61caa457c502f85c60dff9eab95df9d",
+  "sources": {
+    "README.md": {
+      "sha256": "86604e3c0e571987295dcb1464c4ac2ff61caa457c502f85c60dff9eab95df9d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef hardin229753Low {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val, by omega⟩\n\ndef hardin229753High {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val + 1, by omega⟩\n\n/-- Horizontal, vertical and both diagonal bond counts, each with free boundaries. -/\ndef hardin229753Defects {n k : ℕ} (f : Fin n × Fin k → Fin 4) : ℕ :=\n  (∑ i : Fin n, ∑ j : Fin (k - 1),\n    if f (i, hardin229753Low j) = f (i, hardin229753High j) then 1 else 0) +\n  (∑ i : Fin (n - 1), ∑ j : Fin k,\n    if f (hardin229753Low i, j) = f (hardin229753High i, j) then 1 else 0) +\n  (∑ i : Fin (n - 1), ∑ j : Fin (k - 1),\n    if f (hardin229753Low i, hardin229753Low j) =\n      f (hardin229753High i, hardin229753High j) then 1 else 0) +\n  (∑ i : Fin (n - 1), ∑ j : Fin (k - 1),\n    if f (hardin229753Low i, hardin229753High j) =\n      f (hardin229753High i, hardin229753Low j) then 1 else 0)\n\n/-- Each smaller colour must have appeared earlier in row-major order. -/\ndef hardin229753Canonical {n k : ℕ} (f : Fin n × Fin k → Fin 4) : Prop :=\n  let word : Fin (n * k) → Fin 4 := fun i => f (finProdFinEquiv.symm i)\n  ∀ i b, b < word i → ∃ j, j < i ∧ word j = b\n\nnoncomputable def hardin229753Count (n k : ℕ) : ℕ :=\n  Nat.card {f : Fin n × Fin k → Fin 4 // hardin229753Defects f = 2 ∧ hardin229753Canonical f}\n\n/-- OEIS A229753, first FORMULA line, with width six and exactly two defects. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 12 ≤ n →\n    (hardin229753Count n 6 : ℤ) =\n      9 * (hardin229753Count (n - 1) 6 : ℤ) -\n      33 * (hardin229753Count (n - 2) 6 : ℤ) +\n      63 * (hardin229753Count (n - 3) 6 : ℤ) -\n      66 * (hardin229753Count (n - 4) 6 : ℤ) +\n      36 * (hardin229753Count (n - 5) 6 : ℤ) -\n      8 * (hardin229753Count (n - 6) 6 : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "ac001db40330c821a03d7ea295e678ea9b2dca770ee8543554b7e14e2d9af99c"
+  },
+  "target_id": "proposition"
+}

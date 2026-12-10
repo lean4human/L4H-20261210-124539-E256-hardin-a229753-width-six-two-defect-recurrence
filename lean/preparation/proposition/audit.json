@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The OEIS sequence starts at height one. All heights used in the recurrence are at least six because its first height is twelve.",
+      "clause": "counting-domain",
+      "conclusion": "hardin229753Count n 6 is the nonnegative cardinality represented by a(n). Only that cardinality is used in the recurrence.",
+      "definitions": "A function from the finite rectangle to Fin 4 assigns a label to each fixed cell. Nat.card counts the subtype requiring exactly two defects and a canonical labeling.",
+      "dependencies": "The count depends on the frozen defect and canonical predicates, with the finite type cardinality supplied by Mathlib.",
+      "hypotheses": "Each counted array must satisfy both the exact defect budget and the label-order rule. Neither condition is an extra hypothesis on the recurrence height.",
+      "nonvacuity": "There is a finite family to count at each height, and the row 0,0,0,1,2,1 is an admissible height-one array with two equal horizontal pairs.",
+      "quantifiers": "The manuscript defines a count at each positive integer height. The instantiated Lean count uses width six at each of the seven height arguments.",
+      "scope_and_credit": "The counting universe follows A229753 NAME and OFFSET. A229755 NAME defines the wider table whose sixth column is this count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Fin of one less than the axis length omits its final starting index. With a single row the vertical and both diagonal sums are empty.",
+      "clause": "four-adjacencies",
+      "conclusion": "Each allowed unordered pair has one orientation and one anchor in the four sums, giving the same multiplicity as the frozen manuscript.",
+      "definitions": "A defect is an equal-label bond. The terms select horizontal, vertical, main-diagonal and other-diagonal pairs with successive coordinates.",
+      "dependencies": "The low and high coordinate helpers supply bounded successive endpoints. Mathlib provides the finite sums and bounded indices.",
+      "hypotheses": "Only pairs of distinct neighboring cells receive a test. An equal-label test contributes one to the defect total, and the count requires a total of two.",
+      "nonvacuity": "The first two bonds of the row 0,0,0,1,2,1 are examples of distinct horizontal defects with separate starting columns.",
+      "quantifiers": "The four finite sums range over all positions that can serve as the initial cell or the elementary-square corner of the designated bond.",
+      "scope_and_credit": "The four adjacency directions are listed in A229753 NAME. The frozen manuscript makes the meaning of a mistake and the single count per bond explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first cell only label zero is possible. Later cells may repeat any already introduced label, and the last available label need never appear.",
+      "clause": "first-appearance",
+      "conclusion": "First appearances occur as an initial segment of 0,1,2,3. Thus relabelings have one canonical representative while positions stay fixed.",
+      "definitions": "Flattening with finProdFinEquiv gives row-major positions. The earlier-position witness is exactly the earlier introduction of a smaller label.",
+      "dependencies": "The predicate uses the Mathlib finite-product equivalence and the natural orders on flattened positions and on Fin 4.",
+      "hypotheses": "Labels belong to Fin 4, and the earlier-position requirement applies when a smaller label is below an observed colour.",
+      "nonvacuity": "The row 0,0,0,1,2,1 satisfies the earlier-label conditions while using only three colours, illustrating the permitted initial segment.",
+      "quantifiers": "The predicate tests every row-major position and every colour label smaller than the colour there, requiring an earlier position for each such label.",
+      "scope_and_credit": "A229753 NAME specifies row-major order of introduction. The same order is stated in the related A229755 table definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The array has no seam at its final row or column. A height-one array using three labels can still meet all the counting conditions.",
+      "clause": "free-boundaries-and-labels",
+      "conclusion": "The subtype counts the literal arrays at their given positions with canonical first appearances and the prescribed two ordinary bonds.",
+      "definitions": "The finite functions are on fixed row and column indices. The canonical predicate constrains label order and the adjacency test uses bounded endpoints.",
+      "dependencies": "The count uses hardin229753Defects and hardin229753Canonical, so both the finite endpoint bounds and the label convention enter its definition.",
+      "hypotheses": "Free boundaries omit wraparound bonds. The palette bounds available labels and imposes no requirement to use all four.",
+      "nonvacuity": "The example row 0,0,0,1,2,1 keeps its six positions and realizes the budget with three labels on a free boundary.",
+      "quantifiers": "Fixed cell positions and the palette convention apply to each counted array at every positive height of the width-six sequence.",
+      "scope_and_credit": "A229753 NAME gives the rectangular array and the row-major palette. Its finite-rectangle interpretation is also recorded in the fixed dossier, lines 30–36.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first included height is twelve, with lags eleven through six. All subtractions in the height indices are ordinary positive-index subtractions.",
+      "clause": "height-and-recurrence",
+      "conclusion": "Lean states the positive equality with coefficients +9, −33, +63, −66, +36 and −8 on lags one through six, exactly in source order.",
+      "definitions": "Each a(n−j) is hardin229753Count (n−j) 6 coerced to the integers. The left side uses j equal to zero and width six.",
+      "dependencies": "The target uses the literal combinatorial count and integer arithmetic. The fixed TrureTuring result supplies this same equality in the later proof submission.",
+      "hypotheses": "The only recurrence hypothesis is the lower bound on n. The width and the two-defect convention are already part of the count.",
+      "nonvacuity": "The boundary height twelve satisfies the premise, and the universal quantifier includes every larger natural height regardless of sample data.",
+      "quantifiers": "The first FORMULA line ranges over all integer heights greater than eleven. Lean quantifies every natural n with 12 ≤ n, the same domain.",
+      "scope_and_credit": "A229753 FORMULA line one and A229755 column six give the same unsigned empirical recurrence. Colin Barker’s FORMULA line two is a separate identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to twelve all index differences stay positive. The separate integer casts avoid truncated natural subtraction on the count terms.",
+      "clause": "signed-arithmetic",
+      "conclusion": "Each subtraction on the right is subtraction in the integer ring, so negative coefficients have their ordinary meaning.",
+      "definitions": "The underlying counts are natural cardinalities. The displayed equation casts each count to Int before multiplication, addition and subtraction.",
+      "dependencies": "Mathlib provides the natural-to-integer cast and integer operations used in the frozen proposition. The count values come from the preceding definition.",
+      "hypotheses": "The signed recurrence uses the fixed lower bound of twelve on the height. It does not require positivity of individual intermediate sums.",
+      "nonvacuity": "The signed identity is meaningful for n equal to twelve and for all higher admissible heights, even if a particular count were zero.",
+      "quantifiers": "The integer-arithmetic convention applies to the left side and each of the six lagged counts for every height in the asserted domain.",
+      "scope_and_credit": "The negative coefficients come directly from the first FORMULA line. Explicit integer casts record the arithmetic implicit in that source equation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f1e392b9217050d078a37045dea0211c226916645bb498346f313a3a88a0c1d3",
+  "repository": "lean4human/L4H-20261210-124539-E256-hardin-a229753-width-six-two-defect-recurrence",
+  "reviewer_operation": "site-review-Pard6tgjFMmPJF_feQ-CgaLFB1vg3BlZQpWzjyNU7Vc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A229753 NAME and OFFSET give the width-six, positive-height sequence with exactly two defects and row-major label introduction. FORMULA line one gives the entire signed recurrence for integer n greater than eleven. The anchored manuscript passages and frozen Lean definitions cover the finite array domain, all four free-boundary adjacency directions, single counting of each neighbouring pair, the canonical palette, the inclusive first height twelve and all six signed integer terms. The A229755 sixth column agrees exactly. A229753 FORMULA line two is a generating-function assertion with its own signature and content. Other columns of A229755 and the issue-level two-variable question have separate scopes.",
+  "source_digest": "86604e3c0e571987295dcb1464c4ac2ff61caa457c502f85c60dff9eab95df9d",
+  "target_id": "proposition"
+}
