@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-124539-E256-hardin-a229753-width-six-two-defect-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times6$ arrays with entries in $\\{0,1,2,3\\}$ that have exactly two defects. A defect is a pair of equal entries in horizontally, vertically, diagonally or antidiagonally adjacent cells. Each such pair is counted once. Reading the array from left to right within each row and from top to bottom, the distinct colours must first appear in the order $0,1,2,3$, up to the last colour used.\n\nProve that for every integer $n\\ge 12$,\n$$\n\\begin{aligned}\na(n)={}&9a(n-1)-33a(n-2)+63a(n-3) \\\\\n     &{}-66a(n-4)+36a(n-5)-8a(n-6).\n\\end{aligned}\n$$",
+          "title": "The width-six recurrence for Hardin’s two-defect king arrays (OEIS A229753)",
+          "value": "The proposed recurrence determines every later count from the first eleven values. Equivalently, it constrains the number of four-state Potts configurations with exactly two equal-colour bonds, counted up to relabelling, on a strip of width six."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为元素取自 $\\{0,1,2,3\\}$ 且恰有两处缺陷的 $n\\times6$ 数组的个数。若水平方向、竖直方向、主对角线方向或副对角线方向上相邻的两个格子颜色相同，就计为一处缺陷。每对格子只计一次。从上到下逐行、每行从左到右读取数组时，不同颜色必须按 $0,1,2,3$ 的顺序首次出现，可以在用过的最后一种颜色处停止。\n\n证明对每个整数 $n\\ge 12$ 都有\n$$\n\\begin{aligned}\na(n)={}&9a(n-1)-33a(n-2)+63a(n-3) \\\\\n     &{}-66a(n-4)+36a(n-5)-8a(n-6).\n\\end{aligned}\n$$",
+          "title": "Hardin 的 OEIS A229753 数列：宽六王步网格恰有两处缺陷时的计数递推",
+          "value": "这条递推式用前十一项确定此后的各项。它也刻画了宽度为六的条带上，按颜色重标号取等价类后恰有两条同色键的四态 Potts 构型计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A229753, FORMULA, first line. “Empirical: a(n) = 9*a(n-1) - 33*a(n-2) + 63*a(n-3) - 66*a(n-4) + 36*a(n-5) - 8*a(n-6) for n>11.” The NAME and OFFSET specify the count and index origin.",
+        "path": "README.md",
+        "prior_credit": "The OEIS AUTHOR line credits R. H. Hardin for the sequence entry. The first FORMULA line is unsigned and marked empirical. TrureTuring contributors proved this recurrence at the fixed revision cited below, including the first asserted height n = 12.",
+        "revision": "9ba9f857fab32c98d1bf316808370c89b3a904cc",
+        "sha256": "86604e3c0e571987295dcb1464c4ac2ff61caa457c502f85c60dff9eab95df9d"
+      },
+      "state": "preparing",
+      "target_digest": "ac001db40330c821a03d7ea295e678ea9b2dca770ee8543554b7e14e2d9af99c"
+    }
+  }
 }
